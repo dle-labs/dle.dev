@@ -17,7 +17,7 @@
   "placement": {
     "mode": "smart"
   },
-  "pages_build_output_dir": ".svelte-kit/cloudflare"
+  "pages_build_output_dir": "dist"
   /**
    * Bindings
    * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
