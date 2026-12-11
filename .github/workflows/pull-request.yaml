@@ -53,6 +53,10 @@ jobs:
       url: ${{ steps.deploy.outputs.pages-deployment-alias-url || steps.deploy.outputs.deployment-url }}
     name: Deploy Webapp
     needs: [changesets, lint, verify]
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Git Checkout
@@ -78,6 +82,26 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: pages deploy ./dist --project-name=dle-dev-staging --branch=${{ github.head_ref }}
           packageManager: pnpm
+      - name: Comment preview link
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        env:
+          ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+        with:
+          script: |-
+            // One comment per pull request, updated on every push.
+            const marker = '<!-- dle-dev-preview -->';
+            const sha = context.payload.pull_request.head.sha;
+            const links = [];
+            if (process.env.ALIAS_URL) links.push('[Open branch preview](' + process.env.ALIAS_URL + ')');
+            if (process.env.DEPLOYMENT_URL) links.push('[Open commit preview](' + process.env.DEPLOYMENT_URL + ')');
+            const body = marker + '\n### Preview deployment\n\n' + links.join(' · ') + '\n\nRevision: ' + sha;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number, per_page: 100 });
+            const existing = comments.find(comment => comment.user?.type === 'Bot' && comment.body?.startsWith(marker));
+            if (existing) await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number, body });
   verify:
     name: Verify
     runs-on: ubuntu-latest
