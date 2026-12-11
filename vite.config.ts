@@ -1,9 +1,23 @@
-import { enhancedImages } from '@sveltejs/enhanced-img';
-import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
+import { plugin as effectUiServer } from 'effect/ui/html/HtmlServerVite';
+import { markdown } from 'effect/ui/html/MarkdownVite';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { imagetools } from 'vite-imagetools';
+
+import { sitemap } from './build/sitemap.ts';
+import {
+  BlogFrontmatter,
+  BlogInlineIslands,
+  BlogIslands
+} from './src/lib/content/blog-vocabulary.ts';
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      $lib: fileURLToPath(new URL('./src/lib', import.meta.url))
+    }
+  },
   server: {
     port: 4000,
     strictPort: false,
@@ -12,5 +26,18 @@ export default defineConfig({
   preview: {
     port: 4000
   },
-  plugins: [enhancedImages(), tailwindcss(), sveltekit()]
+  plugins: [
+    imagetools(),
+    tailwindcss(),
+    markdown({
+      islands: BlogIslands,
+      inlineIslands: BlogInlineIslands,
+      frontmatter: BlogFrontmatter
+    }),
+    sitemap({
+      origin: 'https://dle.dev',
+      blogDirectory: fileURLToPath(new URL('./src/content/blog', import.meta.url))
+    }),
+    effectUiServer({ entry: '/src/entry.server.ts' })
+  ]
 });

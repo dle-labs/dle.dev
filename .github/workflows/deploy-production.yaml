@@ -45,5 +45,5 @@ jobs:
         with:
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: pages deploy ./.svelte-kit/cloudflare --project-name=dle-dev --branch=master
+          command: pages deploy ./dist --project-name=dle-dev --branch=master
           packageManager: pnpm

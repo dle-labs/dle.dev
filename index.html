@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <script>
+      (() => {
+        const themeMatch = document.cookie.match(/(?:^|; )dle-theme=([^;]+)/);
+        const storedTheme = themeMatch ? decodeURIComponent(themeMatch[1]) : null;
+        let prefersDark = false;
+        let prefersReducedMotion = false;
+
+        try {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch {}
+
+        const resolvedTheme =
+          storedTheme === 'light' || storedTheme === 'dark'
+            ? storedTheme
+            : prefersDark
+              ? 'dark'
+              : 'light';
+
+        document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+        document.documentElement.style.colorScheme = resolvedTheme;
+
+        if (!prefersReducedMotion) {
+          document.documentElement.setAttribute('data-intro-active', 'true');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/app.css" />
+    <script type="module" src="/src/entry.client.ts"></script>
+  </head>
+  <body>
+    <div id="app"><!--app-html--></div>
+  </body>
+</html>
