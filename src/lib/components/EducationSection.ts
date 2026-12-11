@@ -63,8 +63,8 @@ const editorialCopy: Record<string, EditorialEducationEntry> = {
   }
 };
 
-const educationEntries = [...resume.education]
-  .sort((left, right) => Date.parse(right.startDate) - Date.parse(left.startDate))
+const educationEntries = resume.education
+  .toSorted((left, right) => Date.parse(right.startDate) - Date.parse(left.startDate))
   .map((entry, index) => {
     const copy = editorialCopy[`${entry.area}|${entry.startDate}`];
     const thesis = 'thesis' in entry ? entry.thesis : undefined;

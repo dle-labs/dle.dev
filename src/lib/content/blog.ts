@@ -25,7 +25,7 @@ const blogEntries = Object.entries(modules)
     summary: createSummary(path, module.frontmatter),
     document: module.default
   }))
-  .sort((left, right) => compareDates(right.summary.publishedAt, left.summary.publishedAt));
+  .toSorted((left, right) => compareDates(right.summary.publishedAt, left.summary.publishedAt));
 
 export function listBlogEntries(): Array<BlogEntrySummary> {
   return blogEntries.map((entry) => entry.summary);

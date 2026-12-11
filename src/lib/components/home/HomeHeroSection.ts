@@ -8,7 +8,6 @@ import resume from '$lib/assets/resume/resume.json';
 import { homeOpener } from '$lib/content/home.ts';
 import { cn } from '$lib/utils.ts';
 
-import '../../../styles/home.css';
 import { AuroraText } from '../AuroraText.ts';
 import { Typography } from '../typography.ts';
 import { Avatar, avatarImageClass } from '../ui/avatar.ts';
@@ -76,8 +75,7 @@ export function HomeHeroSection<M>(h: Html.H<M>) {
                         width: '704',
                         height: '704',
                         alt: 'Portrait of Daniel L. Einars',
-                        loading: 'lazy',
-                        decoding: 'async',
+                        fetchpriority: 'high',
                         'data-slot': 'avatar-image',
                         class: avatarImageClass
                       })

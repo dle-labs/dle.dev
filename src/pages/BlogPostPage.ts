@@ -177,7 +177,15 @@ export const BlogPostPage = Html.component({
                   ),
                 TabPanel: (h, { value }, content, occurrence) => {
                   const owner = owners[occurrence] ?? -1;
-                  return ArticleTabPanel(h, { value, active: activeOf(owner) === value }, content);
+                  return ArticleTabPanel(
+                    h,
+                    {
+                      value,
+                      active: activeOf(owner) === value,
+                      onReveal: BlogPostMessage.SelectedTab({ tabs: owner, value })
+                    },
+                    content
+                  );
                 }
               })
             }).class(proseClass)

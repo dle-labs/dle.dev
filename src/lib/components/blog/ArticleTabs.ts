@@ -1,3 +1,5 @@
+import { Effect, Queue, Stream } from 'effect';
+import { Mount } from 'effect/ui';
 import type { Html, Markdown } from 'effect/ui/html';
 import { Tabs } from 'effect/ui/kit';
 
@@ -51,21 +53,45 @@ export function ArticleTabs<M>(
   );
 }
 
+// Reports each time find-in-page reveals the panel. Inactive panels are
+// `hidden="until-found"`, so the browser can search them and fires
+// `beforematch` before it shows a match; the page then activates the tab.
+export const RevealTabPanelOnFind = Mount.makeStream(
+  'RevealTabPanelOnFind',
+  { args: {} },
+  (panel: HTMLElement) =>
+    Stream.callback<void>(
+      Effect.fnUntraced(function* (queue) {
+        const onBeforeMatch = () => Queue.offerUnsafe(queue, undefined);
+        yield* Effect.acquireRelease(
+          Effect.sync(() => panel.addEventListener('beforematch', onBeforeMatch)),
+          () => Effect.sync(() => panel.removeEventListener('beforematch', onBeforeMatch))
+        );
+      })
+    )
+);
+
 export function ArticleTabPanel<M>(
   h: Html.H<M>,
-  options: { readonly value: string; readonly active: boolean },
+  options: { readonly value: string; readonly active: boolean; readonly onReveal: M },
   content: Markdown.InlineContent<M>
 ) {
   return h.div
     .attr('role', 'tabpanel')
     .attr('data-tab-panel', options.value)
-    .attr('hidden', options.active ? undefined : '')
-    .class(
-      'rounded-2xl border border-border bg-background/80 p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:p-5'
-    )
+    .attr('hidden', options.active ? undefined : 'until-found')
+    .onMount(RevealTabPanelOnFind({}).pipe(Mount.map(() => options.onReveal)))
     .children(
+      // Padding, border and background sit on a wrapper: an element with
+      // `hidden="until-found"` must not carry box styles of its own.
       h.div
-        .class(cn(proseClass, '[&_pre]:my-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0'))
-        .children(...content)
+        .class(
+          'rounded-2xl border border-border bg-background/80 p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:p-5'
+        )
+        .children(
+          h.div
+            .class(cn(proseClass, '[&_pre]:my-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0'))
+            .children(...content)
+        )
     );
 }

@@ -45,7 +45,7 @@ function collectUrls(blogDirectory: string): Array<SitemapUrl> {
   const mostRecentPost = posts
     .map((post) => post.lastModified)
     .filter((value): value is string => value !== undefined)
-    .sort()
+    .toSorted()
     .at(-1);
 
   return [

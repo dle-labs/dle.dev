@@ -5,6 +5,7 @@ import { Html } from 'effect/ui/html';
 import {
   applyTheme,
   readStoredTheme,
+  readSystemTheme,
   resolveTheme,
   type Theme,
   type ThemePreference,
@@ -43,11 +44,14 @@ const SwitchTheme = Mount.makeStream(
         };
 
         const onClick = () => {
+          // Switch to the opposite of what is rendered. Picking the OS theme
+          // undoes the override instead of pinning it, so the page keeps
+          // following later OS changes.
           const nextTheme: Theme = resolveTheme(theme) === 'dark' ? 'light' : 'dark';
           const doc = document as ViewTransitionDocument;
           const switchTheme = () => {
-            theme = nextTheme;
-            applyTheme(nextTheme);
+            theme = nextTheme === readSystemTheme() ? 'system' : nextTheme;
+            applyTheme(theme);
             report();
           };
 
@@ -108,15 +112,11 @@ export const ThemeToggler = Html.component({
 }).make({
   init: () => null,
   update: ($, message) => $.send(UiSettings, message),
-  view: (h) => {
-    const isDark = h.reads.uiSettings.resolvedTheme === 'dark';
-
-    return h.button
-      .attrs({
-        type: 'button',
-        'aria-label': 'Toggle theme',
-        'aria-pressed': `${isDark}`
-      })
+  // Both states are in the markup and CSS shows the one that matches the
+  // rendered theme, so the prerendered button is right before JS runs.
+  view: (h) =>
+    h.button
+      .attr('type', 'button')
       .class(h.props.class)
       .onMount(
         SwitchTheme({ duration: h.props.duration ?? 450 }).pipe(
@@ -124,8 +124,17 @@ export const ThemeToggler = Html.component({
         )
       )
       .children(
-        Typography(h, { as: 'span', variant: 'sr-only' }).children('Toggle theme'),
-        Icon(h, isDark ? 'sun' : 'moon', 'size-4.5')
-      );
-  }
+        h.span
+          .class('inline-flex dark:hidden')
+          .children(
+            Icon(h, 'moon', 'size-4.5'),
+            Typography(h, { as: 'span', variant: 'sr-only' }).children('Switch to dark theme')
+          ),
+        h.span
+          .class('hidden dark:inline-flex')
+          .children(
+            Icon(h, 'sun', 'size-4.5'),
+            Typography(h, { as: 'span', variant: 'sr-only' }).children('Switch to light theme')
+          )
+      )
 });

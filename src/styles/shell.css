@@ -28,17 +28,19 @@
   opacity: 0.65;
 }
 
-.dark .background-boxes__mask {
-  background:
-    radial-gradient(circle at 50% 30%, transparent 0, transparent 24%, rgb(0 0 0 / 0.48) 80%),
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.06),
-      transparent 14%,
-      transparent 84%,
-      rgb(0 0 0 / 0.28)
-    );
-  opacity: 0.9;
+.background-boxes__mask {
+  @variant dark {
+    background:
+      radial-gradient(circle at 50% 30%, transparent 0, transparent 24%, rgb(0 0 0 / 0.48) 80%),
+      linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.06),
+        transparent 14%,
+        transparent 84%,
+        rgb(0 0 0 / 0.28)
+      );
+    opacity: 0.9;
+  }
 }
 
 .background-boxes__grid-shell {
@@ -52,8 +54,10 @@
   opacity: 0.55;
 }
 
-.dark .background-boxes__grid-shell {
-  opacity: 0.42;
+.background-boxes__grid-shell {
+  @variant dark {
+    opacity: 0.42;
+  }
 }
 
 .background-boxes__grid {
@@ -98,20 +102,24 @@
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dark .background-boxes__cell {
-  border-right-color: color-mix(in oklab, white 10%, transparent);
-  border-top-color: color-mix(in oklab, white 10%, transparent);
+.background-boxes__cell {
+  @variant dark {
+    border-right-color: color-mix(in oklab, white 10%, transparent);
+    border-top-color: color-mix(in oklab, white 10%, transparent);
+  }
 }
 
-.dark .background-boxes__cell::after {
-  background: linear-gradient(
-    140deg,
-    color-mix(in oklab, var(--cell-accent) 62%, white 20%),
-    color-mix(in oklab, var(--color-primary) 28%, transparent)
-  );
-  box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, white 28%, var(--color-primary) 24%),
-    0 0 2.25rem color-mix(in oklab, var(--color-primary) 24%, transparent);
+.background-boxes__cell::after {
+  @variant dark {
+    background: linear-gradient(
+      140deg,
+      color-mix(in oklab, var(--cell-accent) 62%, white 20%),
+      color-mix(in oklab, var(--color-primary) 28%, transparent)
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, white 28%, var(--color-primary) 24%),
+      0 0 2.25rem color-mix(in oklab, var(--color-primary) 24%, transparent);
+  }
 }
 
 .background-boxes__cell--active {
@@ -137,9 +145,11 @@
   opacity: 0.7;
 }
 
-.dark .background-boxes__marker {
-  background: color-mix(in oklab, white 18%, transparent);
-  opacity: 0.55;
+.background-boxes__marker {
+  @variant dark {
+    background: color-mix(in oklab, white 18%, transparent);
+    opacity: 0.55;
+  }
 }
 
 .background-boxes__marker--x {
@@ -180,8 +190,10 @@
   background: color-mix(in oklab, var(--color-primary) 12%, white 10%);
 }
 
-.dark .background-boxes__glow {
-  opacity: 0.2;
+.background-boxes__glow {
+  @variant dark {
+    opacity: 0.2;
+  }
 }
 
 @media (width <= 48rem) {
@@ -271,11 +283,13 @@ nav[data-navbar-shell] {
       inset 0 18px 40px rgb(255 255 255 / 0.08);
   }
 
-  .dark nav[data-navbar-shell][data-mobile-open='true'] > div:first-child {
-    background: linear-gradient(to bottom, rgb(255 255 255 / 0.1), transparent 58%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.12),
-      inset 0 18px 44px rgb(255 255 255 / 0.05);
+  nav[data-navbar-shell][data-mobile-open='true'] > div:first-child {
+    @variant dark {
+      background: linear-gradient(to bottom, rgb(255 255 255 / 0.1), transparent 58%);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.12),
+        inset 0 18px 44px rgb(255 255 255 / 0.05);
+    }
   }
 
   div[data-navbar-glow]:has(+ nav[data-navbar-shell][data-mobile-open='true']) {

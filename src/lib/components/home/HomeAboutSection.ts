@@ -23,6 +23,8 @@ export function HomeAboutSection<M>(h: Html.H<M>) {
                     h.img.attrs({
                       src: '/forrest.webp',
                       alt: 'Sunlight streaming through a forest',
+                      width: '860',
+                      height: '573',
                       class: 'h-full w-full object-cover',
                       loading: 'lazy',
                       decoding: 'async',

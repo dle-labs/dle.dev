@@ -6,7 +6,6 @@ import playwrightIcon from '$lib/assets/icons/playwright.svg';
 import resume from '$lib/assets/resume/resume.json';
 import { HomeIntro } from '$lib/state/home-intro.ts';
 
-import '../../styles/home.css';
 import { IconCloud } from './IconCloud.ts';
 import { SectionIntro } from './SectionIntro.ts';
 import { Typography } from './typography.ts';
