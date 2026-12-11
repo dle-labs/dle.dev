@@ -74,6 +74,7 @@ date and resolves a post by slug.
 ```text
 index.html               HTML template (theme script, <!--app-html--> marker)
 build/sitemap.ts         Vite plugin that writes sitemap.xml
+build/inline-css.ts      Vite plugin that inlines the stylesheet into the HTML
 src/
   App.ts                 Root component: shell, routing, hosted providers
   routes.ts              Typed routes
@@ -83,7 +84,7 @@ src/
   content/blog/          Blog posts in Markdown
   lib/components/        Components and view functions
   lib/animation/         GSAP timelines and the Mounts that run them
-  lib/state/             Hosted providers (theme, intro)
+  lib/state/             Hosted provider for the theme
   styles/app.css         Tailwind entry and theme tokens
 public/                  Static files, including Cloudflare `_headers`
 ```

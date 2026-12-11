@@ -1,5 +1,4 @@
 import { Effect, Schema, Stream } from 'effect';
-import { gsap } from 'gsap';
 import { Mount, UiSchema } from 'effect/ui';
 import { Html, HtmlSubscription } from 'effect/ui/html';
 import { Popover } from 'effect/ui/kit';
@@ -95,13 +94,8 @@ const HideHeaderOnScroll = Mount.makeStream(
           if (show === visible) return;
           visible = show;
 
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            gsap.set(header, { y: show ? 0 : -120, opacity: show ? 1 : 0 });
-          } else if (show) {
-            gsap.to(header, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
-          } else {
-            gsap.to(header, { y: -120, opacity: 0, duration: 0.22, ease: 'power2.in' });
-          }
+          // `data-hidden` drives a compositor-only transition in shell.css.
+          header.toggleAttribute('data-hidden', !show);
         };
 
         const onScroll = () => {
@@ -119,13 +113,14 @@ const HideHeaderOnScroll = Mount.makeStream(
 
         yield* Effect.acquireRelease(
           Effect.sync(() => {
-            gsap.set(header, { y: 0, opacity: 1 });
+            header.setAttribute('data-hide-on-scroll', '');
             window.addEventListener('scroll', onScroll, { passive: true });
           }),
           () =>
             Effect.sync(() => {
               window.removeEventListener('scroll', onScroll);
-              gsap.killTweensOf(header);
+              header.removeAttribute('data-hide-on-scroll');
+              header.removeAttribute('data-hidden');
             })
         );
       })

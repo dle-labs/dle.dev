@@ -51,6 +51,8 @@ export function resolveTheme(theme: ThemePreference): Theme {
 export function applyTheme(theme: ThemePreference): Theme {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (meta) meta.content = theme === 'system' ? 'light dark' : theme;
+  document.documentElement.classList.toggle('light', theme === 'light');
+  document.documentElement.classList.toggle('dark', theme === 'dark');
 
   document.cookie =
     theme === 'system'

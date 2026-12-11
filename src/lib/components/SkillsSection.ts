@@ -4,7 +4,6 @@ import { Html } from 'effect/ui/html';
 import openaiIcon from '$lib/assets/icons/openai.svg';
 import playwrightIcon from '$lib/assets/icons/playwright.svg';
 import resume from '$lib/assets/resume/resume.json';
-import { HomeIntro } from '$lib/state/home-intro.ts';
 
 import { IconCloud } from './IconCloud.ts';
 import { SectionIntro } from './SectionIntro.ts';
@@ -49,22 +48,14 @@ const cloudImages = [
 export const SkillsSection = Html.component({
   name: 'SkillsSection',
   model: Schema.Null,
-  message: Schema.Never,
-  reads: { intro: HomeIntro }
+  message: Schema.Never
 }).make({
   init: () => null,
   update: ($) => $.model,
-  view: (h) => {
-    const intro = h.reads.intro;
-    const modeClass = intro.prefersReducedMotion
-      ? 'mode-reduced'
-      : intro.hasRevealed
-        ? 'mode-sequenced'
-        : 'mode-staged';
-
-    return h.section
+  view: (h) =>
+    h.section
       .attr('aria-labelledby', 'skills')
-      .class(`${modeClass} skills-intro mx-auto mt-24 max-w-6xl px-4 sm:mt-28 sm:px-6 lg:px-8`)
+      .class(`mx-auto mt-24 max-w-6xl px-4 sm:mt-28 sm:px-6 lg:px-8`)
       .children(
         h.div.class('relative').children(
           h.div.class(
@@ -147,6 +138,5 @@ export const SkillsSection = Html.component({
                 )
             )
         )
-      );
-  }
+      )
 });

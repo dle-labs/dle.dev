@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { imagetools } from 'vite-imagetools';
 
+import { inlineCss } from './build/inline-css.ts';
 import { sitemap } from './build/sitemap.ts';
 import {
   BlogFrontmatter,
@@ -38,6 +39,7 @@ export default defineConfig({
       origin: 'https://dle.dev',
       blogDirectory: fileURLToPath(new URL('./src/content/blog', import.meta.url))
     }),
+    inlineCss(),
     effectUiServer({ entry: '/src/entry.server.ts' })
   ]
 });
