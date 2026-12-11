@@ -48,94 +48,91 @@ export function HomeHeroSection<M>(h: Html.H<M>) {
     h.section
       .class('mx-auto flex max-w-6xl items-start px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8')
       .children(
-        h.div
-          .attr('data-intro-content', '')
-          .class('relative w-full')
-          .children(
-            h.div.class('relative z-10 py-6 sm:py-8 lg:py-12').children(
-              // Two rows shared by both columns: avatar beside the headline,
-              // identity beside the paragraph.
-              h.div.class('hero-grid').children(
-                h.div.class('hero-avatar').children(
-                  h.div.class('relative shrink-0').children(
-                    h.div.class(
-                      'absolute inset-[-0.4rem] rounded-full border border-black/8 sm:-inset-3 lg:-inset-5 dark:border-white/10'
-                    ),
-                    h.div.class(
-                      'absolute inset-[-2.4rem] rounded-full bg-primary/18 blur-2xl lg:inset-[-3rem]'
-                    ),
-                    Avatar(h, {
-                      class:
-                        'relative size-28 border border-white/75 bg-white shadow-[0_22px_55px_-22px_rgba(15,23,42,0.48)] sm:size-36 lg:size-44 dark:border-white/18 dark:bg-black/25'
-                    }).children(
-                      h.img.attrs({
-                        src: avatarSrc,
-                        srcset: avatarSrcset,
-                        sizes: '(min-width: 1024px) 176px, (min-width: 640px) 144px, 112px',
-                        width: '704',
-                        height: '704',
-                        alt: 'Portrait of Daniel L. Einars',
-                        fetchpriority: 'high',
-                        'data-slot': 'avatar-image',
-                        class: avatarImageClass
-                      })
-                    )
-                  )
-                ),
-                h.div.class('hero-identity min-w-0 text-center').children(
-                  Typography(h, { as: 'p', variant: 'eyebrow-wide' }).children('Daniel L. Einars'),
-                  Typography(h, {
-                    as: 'p',
-                    variant: 'body-strong',
-                    class: 'mt-3 max-w-sm lg:mt-4'
-                  }).children(
-                    'Engineering quality, design, architecture, and implementation moving in the same direction.'
+        h.div.class('relative w-full').children(
+          h.div.class('relative z-10 py-6 sm:py-8 lg:py-12').children(
+            // Two rows shared by both columns: avatar beside the headline,
+            // identity beside the paragraph.
+            h.div.class('hero-grid').children(
+              h.div.class('hero-avatar').children(
+                h.div.class('relative shrink-0').children(
+                  h.div.class(
+                    'absolute inset-[-0.4rem] rounded-full border border-black/8 sm:-inset-3 lg:-inset-5 dark:border-white/10'
                   ),
-                  h.div.class('mt-5 flex items-center justify-center gap-2.5 lg:mt-7').children(
-                    profileLinks.map((profile) =>
-                      h.a
-                        .attrs({
-                          href: profile.url,
-                          target: '_blank',
-                          rel: 'external noreferrer',
-                          'aria-label': profile.network,
-                          title: profile.network
-                        })
-                        .class(profileLinkClass)
-                        .children(
-                          h.img.attrs({
-                            src: profile.iconUrl,
-                            alt: '',
-                            class: 'size-4 object-contain dark:invert'
-                          })
-                        )
-                    )
+                  h.div.class(
+                    'absolute inset-[-2.4rem] rounded-full bg-primary/18 blur-2xl lg:inset-[-3rem]'
+                  ),
+                  Avatar(h, {
+                    class:
+                      'relative size-28 border border-white/75 bg-white shadow-[0_22px_55px_-22px_rgba(15,23,42,0.48)] sm:size-36 lg:size-44 dark:border-white/18 dark:bg-black/25'
+                  }).children(
+                    h.img.attrs({
+                      src: avatarSrc,
+                      srcset: avatarSrcset,
+                      sizes: '(min-width: 1024px) 176px, (min-width: 640px) 144px, 112px',
+                      width: '704',
+                      height: '704',
+                      alt: 'Portrait of Daniel L. Einars',
+                      fetchpriority: 'high',
+                      'data-slot': 'avatar-image',
+                      class: avatarImageClass
+                    })
                   )
-                ),
-                Typography(h, {
-                  as: 'h1',
-                  variant: 'hero-title',
-                  class:
-                    'hero-headline max-w-4xl text-[clamp(2rem,4.2vw,3.6rem)] leading-[1.08] tracking-[-0.04em]'
-                }).children(
-                  homeOpener.headlinePrefix,
-                  AuroraText(h).children(homeOpener.headlineHighlight),
-                  homeOpener.headlineSuffix
-                ),
+                )
+              ),
+              h.div.class('hero-identity min-w-0 text-center').children(
+                Typography(h, { as: 'p', variant: 'eyebrow-wide' }).children('Daniel L. Einars'),
                 Typography(h, {
                   as: 'p',
-                  variant: 'body',
-                  class: 'hero-body max-w-2xl sm:leading-8'
+                  variant: 'body-strong',
+                  class: 'mt-3 max-w-sm lg:mt-4'
                 }).children(
-                  bodySegments.map((segment) =>
-                    segment.highlighted
-                      ? h.strong.class('font-medium text-foreground').children(segment.text)
-                      : segment.text
+                  'Engineering quality, design, architecture, and implementation moving in the same direction.'
+                ),
+                h.div.class('mt-5 flex items-center justify-center gap-2.5 lg:mt-7').children(
+                  profileLinks.map((profile) =>
+                    h.a
+                      .attrs({
+                        href: profile.url,
+                        target: '_blank',
+                        rel: 'external noreferrer',
+                        'aria-label': profile.network,
+                        title: profile.network
+                      })
+                      .class(profileLinkClass)
+                      .children(
+                        h.img.attrs({
+                          src: profile.iconUrl,
+                          alt: '',
+                          class: 'size-4 object-contain dark:invert'
+                        })
+                      )
                   )
+                )
+              ),
+              Typography(h, {
+                as: 'h1',
+                variant: 'hero-title',
+                class:
+                  'hero-headline max-w-4xl text-[clamp(2rem,4.2vw,3.6rem)] leading-[1.08] tracking-[-0.04em]'
+              }).children(
+                homeOpener.headlinePrefix,
+                AuroraText(h).children(homeOpener.headlineHighlight),
+                homeOpener.headlineSuffix
+              ),
+              Typography(h, {
+                as: 'p',
+                variant: 'body',
+                class: 'hero-body max-w-2xl sm:leading-8'
+              }).children(
+                bodySegments.map((segment) =>
+                  segment.highlighted
+                    ? h.strong.class('font-medium text-foreground').children(segment.text)
+                    : segment.text
                 )
               )
             )
           )
+        )
       )
   );
 }

@@ -1,5 +1,8 @@
 import type { Html } from 'effect/ui/html';
 
+import forestSrc from '$lib/assets/about/forrest.webp?w=704&format=webp';
+import forestSrcset from '$lib/assets/about/forrest.webp?w=352;528;704&format=webp&as=srcset';
+
 import { Typography } from '../typography.ts';
 
 export function HomeAboutSection<M>(h: Html.H<M>) {
@@ -21,7 +24,8 @@ export function HomeAboutSection<M>(h: Html.H<M>) {
                   )
                   .children(
                     h.img.attrs({
-                      src: '/forrest.webp',
+                      src: forestSrc,
+                      srcset: forestSrcset,
                       alt: 'Sunlight streaming through a forest',
                       width: '860',
                       height: '573',

@@ -15,15 +15,24 @@
         const stored = match ? decodeURIComponent(match[1]) : null;
         if (stored === 'light' || stored === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = stored;
+          document.documentElement.classList.add(stored);
         }
-
-        try {
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.setAttribute('data-intro-active', 'true');
-          }
-        } catch {}
       })();
     </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2"
+    />
     <link rel="stylesheet" href="/src/styles/app.css" />
     <script type="module" src="/src/entry.client.ts"></script>
   </head>

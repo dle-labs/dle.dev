@@ -1,8 +1,8 @@
 import { Effect } from 'effect';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mount } from 'effect/ui';
 
-import { getGsap } from '$lib/animation/gsap.ts';
+import { type Gsap, loadScrollTrigger } from '$lib/animation/gsap.ts';
+import type { ScrollTrigger as ScrollTriggerPlugin } from 'gsap/ScrollTrigger';
 
 /** Viewport line (from the top) the progress tip tracks while scrolling. */
 const TRACKING_LINE = 'top 62%';
@@ -17,15 +17,20 @@ const REFRESH_DEBOUNCE_MS = 160;
  */
 export const AnimateScrollTimeline = Mount.make('AnimateScrollTimeline', {}, (node: HTMLElement) =>
   Effect.gen(function* () {
+    const { gsap, ScrollTrigger } = yield* Effect.promise(loadScrollTrigger);
     yield* Effect.acquireRelease(
-      Effect.sync(() => setUpScrollTimeline(node)),
+      Effect.sync(() => setUpScrollTimeline(node, gsap, ScrollTrigger)),
       (cleanup) => Effect.sync(cleanup)
     );
     return yield* Effect.never;
   })
 );
 
-function setUpScrollTimeline(node: HTMLElement): () => void {
+function setUpScrollTimeline(
+  node: HTMLElement,
+  gsap: Gsap,
+  ScrollTrigger: typeof ScrollTriggerPlugin
+): () => void {
   const progress = node.querySelector<HTMLElement>('.resume-timeline-progress');
   const bar = progress?.querySelector<HTMLElement>('.resume-timeline-progress__bar');
   const tip = progress?.querySelector<HTMLElement>('.resume-timeline-progress__tip');
@@ -34,9 +39,6 @@ function setUpScrollTimeline(node: HTMLElement): () => void {
   if (!progress || !bar || !tip) {
     return () => {};
   }
-
-  const { gsap } = getGsap();
-  gsap.registerPlugin(ScrollTrigger);
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     gsap.set(bar, { scaleY: 1 });

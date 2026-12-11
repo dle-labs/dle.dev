@@ -3,7 +3,7 @@ import type { View } from 'effect/ui';
 import { Mount } from 'effect/ui';
 import type { Html } from 'effect/ui/html';
 
-import { getGsap } from '$lib/animation/gsap.ts';
+import { loadGsap } from '$lib/animation/gsap.ts';
 import { cn } from '$lib/utils.ts';
 
 import type { ResumeIcon } from './icons.ts';
@@ -15,24 +15,25 @@ const AnimateTimelineMedia = Mount.make(
   { args: { visible: Schema.Boolean } },
   (node: HTMLElement, _args, changes) =>
     Stream.runForEach(Stream.changes(Stream.map(changes, ({ visible }) => visible)), (visible) =>
-      Effect.sync(() => {
-        const { gsap } = getGsap();
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      Effect.promise(loadGsap).pipe(
+        Effect.map((gsap) => {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        gsap.to(node, {
-          height: visible ? 'auto' : 0,
-          autoAlpha: visible ? 1 : 0,
-          scale: visible ? 1 : 0.94,
-          filter: visible ? 'blur(0px)' : 'blur(6px)',
-          duration: reduceMotion ? 0 : visible ? 0.55 : 0.4,
-          ease: visible ? 'power3.out' : 'power2.inOut',
-          overwrite: true,
-          onStart: () => node.style.setProperty('overflow', 'hidden'),
-          onComplete: () => {
-            if (visible) node.style.removeProperty('overflow');
-          }
-        });
-      })
+          gsap.to(node, {
+            height: visible ? 'auto' : 0,
+            autoAlpha: visible ? 1 : 0,
+            scale: visible ? 1 : 0.94,
+            filter: visible ? 'blur(0px)' : 'blur(6px)',
+            duration: reduceMotion ? 0 : visible ? 0.55 : 0.4,
+            ease: visible ? 'power3.out' : 'power2.inOut',
+            overwrite: true,
+            onStart: () => node.style.setProperty('overflow', 'hidden'),
+            onComplete: () => {
+              if (visible) node.style.removeProperty('overflow');
+            }
+          });
+        })
+      )
     ).pipe(Effect.andThen(Effect.never))
 );
 

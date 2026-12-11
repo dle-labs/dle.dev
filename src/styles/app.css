@@ -6,20 +6,16 @@
 @import './shell.css';
 @import './home.css';
 
-/* Dark mode follows <meta name="color-scheme">: "dark" pins it, "light" pins
-   light, and "light dark" (the default, also without JS) follows the OS. */
+/* Dark mode follows the OS unless the visitor pinned a theme. A pinned theme
+   is in <meta name="color-scheme"> and mirrored as a .light or .dark class on
+   <html> (index.html, applyTheme), which keeps these selectors cheap. Without
+   JS there is no class and the OS preference applies. */
 @custom-variant dark {
-  &:where(
-    :root:has(> head > meta[name='color-scheme'][content='dark']),
-    :root:has(> head > meta[name='color-scheme'][content='dark']) *
-  ) {
+  &:where(.dark, .dark *) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    &:where(
-      :root:not(:has(> head > meta[name='color-scheme'][content='light'])),
-      :root:not(:has(> head > meta[name='color-scheme'][content='light'])) *
-    ) {
+    &:where(:root:not(.light), :root:not(.light) *) {
       @slot;
     }
   }
@@ -154,10 +150,10 @@
   :root {
     color-scheme: light dark;
 
-    &:has(> head > meta[name='color-scheme'][content='dark']) {
+    &.dark {
       color-scheme: dark;
     }
-    &:has(> head > meta[name='color-scheme'][content='light']) {
+    &.light {
       color-scheme: light;
     }
   }
@@ -183,125 +179,6 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-}
-
-html[data-intro-active='true'] {
-  background: var(--color-background);
-  overflow: hidden;
-}
-
-html[data-intro-active='true'] body,
-html[data-intro-active='true'] [data-app-shell] {
-  background: var(--color-background);
-}
-
-html[data-intro-active='true'] [data-intro-layer] {
-  opacity: 1;
-}
-
-html[data-intro-active='true'] [data-navbar-shell],
-html[data-intro-active='true'] [data-navbar-glow],
-html[data-intro-active='true'] [data-navbar-content],
-html[data-intro-active='true'] [data-hero-backdrop],
-html[data-intro-active='true'] [data-intro-content] {
-  opacity: 0;
-}
-
-html[data-intro-active='true'] [data-hero-backdrop] {
-  transform: scale(0.85);
-}
-
-html[data-intro-active='true'] [data-intro-content] {
-  filter: blur(18px);
-  transform: translateY(28px);
-}
-
-html[data-intro-active='true'] [data-navbar-shell] {
-  pointer-events: none;
-  visibility: hidden;
-}
-
-html[data-intro-active='true'] [data-navbar-content],
-html[data-intro-active='true'] [data-navbar-glow] {
-  pointer-events: none;
-}
-
-[data-intro-layer] {
-  opacity: 0;
-}
-
-[data-seal] {
-  opacity: 0;
-  transform: scale(0);
-}
-
-[data-intro-cover] {
-  --intro-reveal-x: 50%;
-  --intro-reveal-y: 50%;
-  --intro-reveal-radius: 0px;
-  --intro-reveal-softness: 64px;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-image: radial-gradient(
-    circle at var(--intro-reveal-x) var(--intro-reveal-y),
-    transparent 0,
-    transparent max(0px, calc(var(--intro-reveal-radius) - var(--intro-reveal-softness))),
-    rgba(0, 0, 0, 0.82) var(--intro-reveal-radius),
-    black calc(var(--intro-reveal-radius) + var(--intro-reveal-softness))
-  );
-  mask-image: radial-gradient(
-    circle at var(--intro-reveal-x) var(--intro-reveal-y),
-    transparent 0,
-    transparent max(0px, calc(var(--intro-reveal-radius) - var(--intro-reveal-softness))),
-    rgba(0, 0, 0, 0.82) var(--intro-reveal-radius),
-    black calc(var(--intro-reveal-radius) + var(--intro-reveal-softness))
-  );
-}
-
-[data-axis] {
-  opacity: 0.2;
-  transform: scaleY(0);
-  transform-origin: 50% 50%;
-}
-
-[data-mark='d'],
-[data-mark='e'] {
-  opacity: 0;
-  filter: blur(10px);
-  transform: scale(0.82);
-}
-
-[data-mark='d'] {
-  transform: translateX(18px) scale(0.82);
-}
-
-[data-mark='l'] {
-  opacity: 0;
-  filter: blur(10px);
-  transform: translateY(20px) scale(0.8);
-}
-
-[data-mark='e'] {
-  transform: translateX(-18px) scale(0.82);
-}
-
-[data-pulse] {
-  opacity: 0;
-  transform: scale(0.84);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-intro-layer] {
-    display: none;
-  }
-
-  html[data-intro-active='true'] [data-navbar-shell],
-  html[data-intro-active='true'] [data-navbar-glow],
-  html[data-intro-active='true'] [data-navbar-content] {
-    opacity: 1;
-    pointer-events: auto;
-    visibility: visible;
-  }
 }
 
 @layer components {
