@@ -10,7 +10,6 @@
 ## General Instructions
 
 - Always ask before launching the dev-server.
-- Always ask before using the chrome-mcp
 
 ## Skill Loading
 
