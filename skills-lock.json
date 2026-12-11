@@ -1,55 +1,62 @@
 {
-  "version": 1,
   "skills": {
     "frontend-design": {
+      "computedHash": "",
       "source": "anthropics/skills",
-      "sourceType": "github",
-      "computedHash": "063a0e6448123cd359ad0044cc46b0e490cc7964d45ef4bb9fd842bd2ffbca67"
+      "sourceType": "github"
     },
     "gsap-core": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "c4a01101d9e1aafbf4b49f75d74f9349790d8741981ba0237c990093863035a6"
+      "sourceType": "github"
     },
     "gsap-frameworks": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "151f82c17668f8568be9ee77a7b6faadc295118fe5ee77e44c6971f59c66c857"
+      "sourceType": "github"
     },
     "gsap-performance": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "863842ac2d7aee53fd4f0025c960173d7ad3e658a5715b89b2211fa280213c1f"
+      "sourceType": "github"
     },
     "gsap-plugins": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "83f5517521ddb74264d5227a2f11e58425edd10d20e8c0f1264e10cbcc00e712"
+      "sourceType": "github"
     },
     "gsap-scrolltrigger": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "1cdc5647693783cb7a662d84a5de434c88a051ed56b4d33597c9b5782b5973e6"
+      "sourceType": "github"
     },
     "gsap-timeline": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "54981c2feec5a9c0d57988aeb32315af32bdeadd261550d5e9db7a7b1f08b487"
+      "sourceType": "github"
     },
     "gsap-utils": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "1ab2387f6e694718a4f1b5acf2a4ab16e1b884c3428adf5f6b26d830f00826cf"
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "computedHash": "43dcfbde51ea1f9a77ba9bc5ff3ab80bd7326fcc3a2551e0a06b8e99643f0fbd",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
     },
     "skill-creator": {
+      "computedHash": "",
       "source": "smithery.ai",
-      "sourceType": "well-known",
-      "computedHash": "12d0da39c495673a2acce3d54b9e5d3e81db59f8314e28c4935c4602333ff430"
+      "sourceType": "well-known"
     },
     "ui-animation": {
+      "computedHash": "",
       "source": "mblode/agent-skills",
-      "sourceType": "github",
-      "computedHash": "c0df66c159771b0a92f74d9b2a3c6653bb75a35c31e5a7f82a866af52b23f651"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
