@@ -7,16 +7,16 @@ export type HomeIntroRuntime = {
 };
 
 export type HomeIntroRefs = {
-  appShell?: HTMLElement;
-  introLayer?: HTMLDivElement;
-  introCover?: HTMLDivElement;
-  seal?: HTMLDivElement;
-  axis?: HTMLDivElement;
-  markD?: HTMLSpanElement;
-  markL?: HTMLSpanElement;
-  markE?: HTMLSpanElement;
-  ring?: SVGCircleElement;
-  pulse?: HTMLDivElement;
+  appShell?: HTMLElement | undefined;
+  introLayer?: HTMLDivElement | undefined;
+  introCover?: HTMLDivElement | undefined;
+  seal?: HTMLDivElement | undefined;
+  axis?: HTMLDivElement | undefined;
+  markD?: HTMLSpanElement | undefined;
+  markL?: HTMLSpanElement | undefined;
+  markE?: HTMLSpanElement | undefined;
+  ring?: SVGCircleElement | undefined;
+  pulse?: HTMLDivElement | undefined;
 };
 
 type HomeIntroScene = {

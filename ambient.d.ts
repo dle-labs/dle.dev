@@ -1,56 +1,20 @@
-/// <reference types="@sveltejs/enhanced-img/types" />
-
-declare module '*.jpg?enhanced' {
-  const value: string;
-  export default value;
+// Responsive images from vite-imagetools. Import a source image with
+// `?w=220;352;704&format=webp&as=srcset` for a `srcset` string, or
+// `?w=704&format=webp` for one URL.
+declare module '*&as=srcset' {
+  const srcset: string;
+  export default srcset;
 }
 
-declare module '*.jpg?enhanced&w=220;352;704' {
-  const value: string;
-  export default value;
+declare module '*&format=webp' {
+  const src: string;
+  export default src;
 }
 
-declare module '*.jpg?enhanced&w=240;384;768' {
-  const value: string;
-  export default value;
+declare module '*.svg?url' {
+  const src: string;
+  export default src;
 }
 
-declare module '*.jpg?enhanced&w=256;416;832' {
-  const value: string;
-  export default value;
-}
-
-declare module '*.jpeg?enhanced' {
-  const value: string;
-  export default value;
-}
-
-declare module '*.png?enhanced' {
-  const value: string;
-  export default value;
-}
-
-declare module '*.webp?enhanced' {
-  const value: string;
-  export default value;
-}
-
-declare module '*.avif?enhanced' {
-  const value: string;
-  export default value;
-}
-
-declare module '*.svx' {
-  import type { Component } from 'svelte';
-
-  export const metadata: {
-    title?: string;
-    description?: string;
-    publishedAt?: string;
-    updatedAt?: string;
-    author?: string;
-  };
-
-  const component: Component<Record<string, never>>;
-  export default component;
-}
+// TypeScript allows one `*` per pattern, so `*.jpg?*` never matches. Single
+// URLs end in `&format=webp`.

@@ -1,48 +1,27 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
   "compilerOptions": {
-    "rewriteRelativeImportExtensions": true,
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [
+      "vite/client",
+      "effect/ui/html/MarkdownContent",
+      "effect/ui/html/HtmlServerViteDocument"
+    ],
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "sourceMap": true,
-    "strict": true,
-    "moduleResolution": "bundler"
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "$lib/*": ["./src/lib/*"]
+    }
   },
-  "include": [
-    "ambient.d.ts",
-    "non-ambient.d.ts",
-    "./types/**/$types.d.ts",
-    "./vite.config.js",
-    "./vite.config.ts",
-    "./src/**/*.js",
-    "./src/**/*.ts",
-    "./src/**/*.svelte",
-    "./src/**/*.svx",
-    "./test/**/*.js",
-    "./test/**/*.ts",
-    "./test/**/*.svelte",
-    "./tests/**/*.js",
-    "./tests/**/*.ts",
-    "./tests/**/*.svelte",
-    "./vite.config.ts",
-    "./jsrepo.config.ts"
-  ],
-  "exclude": [
-    "./node_modules/**",
-    "./src/service-worker.js",
-    "./src/service-worker/**/*.js",
-    "./src/service-worker.ts",
-    "./src/service-worker/**/*.ts",
-    "./src/service-worker.d.ts",
-    "./src/service-worker/**/*.d.ts"
-  ]
-  // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
-  // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
-  //
-  // To make changes to top-level options such as include and exclude, we recommend extending
-  // the generated config; see https://svelte.dev/docs/kit/configuration#typescript
+  "include": ["ambient.d.ts", "src/**/*.ts", "build/**/*.ts", "vite.config.ts"]
 }
