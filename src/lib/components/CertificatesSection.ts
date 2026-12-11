@@ -160,8 +160,8 @@ const currentDay = Date.UTC(
   todayUtc.getUTCDate()
 );
 
-const certificateEntries: Array<CertificateDisplayEntry> = [...resume.certificates]
-  .sort((left, right) => Date.parse(right.date) - Date.parse(left.date))
+const certificateEntries: Array<CertificateDisplayEntry> = resume.certificates
+  .toSorted((left, right) => Date.parse(right.date) - Date.parse(left.date))
   .map((entry, index) => {
     const copy = editorialCopy[`${entry.name}|${entry.date}`];
 

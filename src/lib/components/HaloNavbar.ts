@@ -13,8 +13,6 @@ import { ThemeToggler } from './ThemeToggler.ts';
 import { Typography } from './typography.ts';
 import { buttonClass } from './ui/button.ts';
 
-import './shell.css';
-
 type NavItem = { readonly href: string; readonly label: string; readonly icon: IconName };
 
 const sectionItems: ReadonlyArray<NavItem> = [

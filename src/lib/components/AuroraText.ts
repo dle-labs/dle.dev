@@ -1,6 +1,5 @@
 import type { Html } from 'effect/ui/html';
 
-import '../../styles/home.css';
 import { cn } from '$lib/utils.ts';
 
 import { Typography } from './typography.ts';

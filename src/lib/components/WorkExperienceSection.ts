@@ -160,8 +160,8 @@ function formatDateRange(entry: ResumeWorkEntry) {
   return `${formatMonthYear(entry.startDate)} - ${end}`;
 }
 
-const workEntries = [...resume.work]
-  .sort((left, right) => Date.parse(right.startDate) - Date.parse(left.startDate))
+const workEntries = resume.work
+  .toSorted((left, right) => Date.parse(right.startDate) - Date.parse(left.startDate))
   .map((entry, index) => {
     const copy = editorialCopy[`${entry.position}|${entry.startDate}`];
     const { company, location } = splitCompanyAndLocation(entry.name);
@@ -230,7 +230,7 @@ function WorkEntry<M>(
     children: [
       Collapsible(h, {
         key: entry.id,
-        props: { open },
+        props: { open, hiddenUntilFound: true },
         onEmit: {
           Toggled: (event) => onToggle(event.open),
           Settled: () => undefined

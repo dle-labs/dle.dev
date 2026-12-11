@@ -46,12 +46,16 @@ export function resolveTheme(theme: ThemePreference): Theme {
   return theme === 'system' ? readSystemTheme() : theme;
 }
 
+// Applies a theme preference: `system` follows the OS, `light` and `dark`
+// pin a scheme. The page's CSS keys off `<meta name="color-scheme">`.
 export function applyTheme(theme: ThemePreference): Theme {
-  const resolvedTheme = resolveTheme(theme);
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  if (meta) meta.content = theme === 'system' ? 'light dark' : theme;
 
-  document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
-  document.documentElement.style.colorScheme = resolvedTheme;
-  document.cookie = `${THEME_COOKIE}=${encodeURIComponent(theme)}; Path=/; Max-Age=${ONE_YEAR}; SameSite=Lax`;
+  document.cookie =
+    theme === 'system'
+      ? `${THEME_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`
+      : `${THEME_COOKIE}=${encodeURIComponent(theme)}; Path=/; Max-Age=${ONE_YEAR}; SameSite=Lax`;
 
-  return resolvedTheme;
+  return resolveTheme(theme);
 }

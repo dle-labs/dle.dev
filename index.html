@@ -6,31 +6,22 @@
     <meta name="text-scale" content="scale" />
     <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <script>
       (() => {
-        const themeMatch = document.cookie.match(/(?:^|; )dle-theme=([^;]+)/);
-        const storedTheme = themeMatch ? decodeURIComponent(themeMatch[1]) : null;
-        let prefersDark = false;
-        let prefersReducedMotion = false;
+        // Apply a stored theme override before the first paint. Without one,
+        // the meta stays "light dark" and the page follows the OS.
+        const match = document.cookie.match(/(?:^|; )dle-theme=([^;]+)/);
+        const stored = match ? decodeURIComponent(match[1]) : null;
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
 
         try {
-          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.setAttribute('data-intro-active', 'true');
+          }
         } catch {}
-
-        const resolvedTheme =
-          storedTheme === 'light' || storedTheme === 'dark'
-            ? storedTheme
-            : prefersDark
-              ? 'dark'
-              : 'light';
-
-        document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
-        document.documentElement.style.colorScheme = resolvedTheme;
-
-        if (!prefersReducedMotion) {
-          document.documentElement.setAttribute('data-intro-active', 'true');
-        }
       })();
     </script>
     <link rel="stylesheet" href="/src/styles/app.css" />

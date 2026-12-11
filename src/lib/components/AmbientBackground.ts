@@ -2,8 +2,6 @@ import { Effect, Stream } from 'effect';
 import { Mount } from 'effect/ui';
 import type { Html } from 'effect/ui/html';
 
-import './shell.css';
-
 const ROW_COUNT = 11;
 const COL_COUNT = 16;
 const ACTIVE_CLASS = 'background-boxes__cell--active';
