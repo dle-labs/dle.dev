@@ -306,20 +306,13 @@ export const HaloNavbar = Html.component({
                             h.div.style({ display: 'contents' }).children(
                               popover
                                 .trigger({
-                                  element: h.button
-                                    .attrs({
-                                      type: 'button',
-                                      'aria-label': 'Toggle section table of contents'
-                                    })
-                                    .class(tocButtonClass)
+                                  element: h.button.attr('type', 'button').class(tocButtonClass)
                                 })
                                 .children(
                                   Icon(h, 'list'),
-                                  Typography(h, {
-                                    as: 'span',
-                                    variant: 'inline',
-                                    class: 'hidden sm:inline'
-                                  }).children('Sections'),
+                                  Typography(h, { as: 'span', variant: 'inline' }).children(
+                                    'Sections'
+                                  ),
                                   Icon(
                                     h,
                                     'chevron-down',
@@ -376,7 +369,7 @@ export const HaloNavbar = Html.component({
                   ),
                 h.div
                   .id('mobile-nav-panel')
-                  .attr('aria-hidden', `${!model.menuOpen}`)
+                  .attr('inert', model.menuOpen ? undefined : '')
                   .class(
                     cn(
                       'relative z-10 grid w-full min-[930px]:hidden',
