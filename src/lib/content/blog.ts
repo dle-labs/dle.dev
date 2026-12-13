@@ -1,18 +1,8 @@
-import type { Component } from 'svelte';
+import type { DocumentEncoded } from 'effect/ui/html/Markdown';
+
+import type { BlogFrontmatter } from './blog-vocabulary.ts';
 
 const DEFAULT_AUTHOR = 'Daniel Einars';
-
-type BlogContentModule = {
-  default: Component<Record<string, never>>;
-};
-
-type BlogMetadata = {
-  title?: string;
-  description?: string;
-  publishedAt?: string;
-  updatedAt?: string;
-  author?: string;
-};
 
 export type BlogEntrySummary = {
   slug: string;
@@ -23,70 +13,41 @@ export type BlogEntrySummary = {
   summary: string;
 };
 
-export type BlogEntry = BlogEntrySummary & {
-  Content: Component<Record<string, never>>;
+type BlogModule = {
+  default: DocumentEncoded;
+  frontmatter: BlogFrontmatter | undefined;
 };
 
-const metadataEntries = import.meta.glob('/src/content/blog/*.svx', {
-  import: 'metadata',
-  eager: true
-}) as Record<string, BlogMetadata>;
+const modules = import.meta.glob<BlogModule>('/src/content/blog/*.md', { eager: true });
 
-const contentEntries = import.meta.glob<BlogContentModule>('/src/content/blog/*.svx');
+const blogEntries = Object.entries(modules)
+  .map(([path, module]) => ({
+    summary: createSummary(path, module.frontmatter),
+    document: module.default
+  }))
+  .toSorted((left, right) => compareDates(right.summary.publishedAt, left.summary.publishedAt));
 
-const blogEntries = Object.entries(metadataEntries)
-  .map(([path, metadata]) => createEntry(path, metadata))
-  .sort((left, right) => compareDates(right.publishedAt, left.publishedAt));
-
-const blogEntryPaths = new Map(blogEntries.map((entry) => [entry.slug, entry.path]));
-
-export function listBlogEntries() {
-  return blogEntries.map(stripInternalFields);
+export function listBlogEntries(): Array<BlogEntrySummary> {
+  return blogEntries.map((entry) => entry.summary);
 }
 
-export async function getBlogEntry(slug: string): Promise<BlogEntry | null> {
-  const entry = blogEntries.find((candidate) => candidate.slug === slug);
-  const entryPath = blogEntryPaths.get(slug);
-  const loadModule = entryPath ? contentEntries[entryPath] : undefined;
-
-  if (!entry || !loadModule) {
-    return null;
-  }
-
-  const module = await loadModule();
-
-  return {
-    ...stripInternalFields(entry),
-    Content: module.default
-  };
+export function getBlogEntry(
+  slug: string
+): { summary: BlogEntrySummary; document: DocumentEncoded } | undefined {
+  return blogEntries.find((entry) => entry.summary.slug === slug);
 }
 
-function createEntry(path: string, metadata: BlogMetadata) {
-  const slug =
-    path
-      .split('/')
-      .at(-1)
-      ?.replace(/\.svx$/, '') ?? path;
-  const title = metadata.title?.trim() || slug;
-  const summary = metadata.description?.trim() || 'A short technical note from the archive.';
+function createSummary(path: string, frontmatter: BlogFrontmatter | undefined): BlogEntrySummary {
+  const slug = path.split('/').at(-1)?.replace(/\.md$/, '') ?? path;
 
   return {
-    path,
     slug,
-    title,
-    author: metadata.author?.trim() || DEFAULT_AUTHOR,
-    publishedAt: parseDate(metadata.publishedAt ?? null),
-    updatedAt: parseDate(metadata.updatedAt ?? null),
-    summary
+    title: frontmatter?.title.trim() || slug,
+    author: frontmatter?.author?.trim() || DEFAULT_AUTHOR,
+    publishedAt: parseDate(frontmatter?.publishedAt ?? null),
+    updatedAt: parseDate(frontmatter?.updatedAt ?? null),
+    summary: frontmatter?.description.trim() || 'A short technical note from the archive.'
   };
-}
-
-function stripInternalFields(entry: (typeof blogEntries)[number]) {
-  const { path, ...publicEntry } = entry;
-
-  void path;
-
-  return publicEntry;
 }
 
 function parseDate(value: string | null) {
@@ -96,11 +57,7 @@ function parseDate(value: string | null) {
 
   const parsed = Date.parse(value);
 
-  if (Number.isNaN(parsed)) {
-    return null;
-  }
-
-  return new Date(parsed).toISOString();
+  return Number.isNaN(parsed) ? null : new Date(parsed).toISOString();
 }
 
 function compareDates(left: string | null, right: string | null) {
@@ -117,4 +74,15 @@ function compareDates(left: string | null, right: string | null) {
   }
 
   return 0;
+}
+
+const dateFormatter = new Intl.DateTimeFormat('en', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+
+export function formatBlogDate(value: string | null): string | null {
+  return value ? dateFormatter.format(new Date(value)) : null;
 }

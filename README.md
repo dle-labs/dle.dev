@@ -1,22 +1,24 @@
 # dle.dev
 
-Personal site and blog for Daniel L. Einars, built with SvelteKit, Svelte 5 runes, Tailwind CSS v4, mdsvex, and deployed to Cloudflare Pages.
+Personal site and blog for Daniel L. Einars, built with Effect UI (`effect/ui`), Tailwind CSS v4 and
+GSAP, prerendered with Vite and deployed to Cloudflare Pages.
 
 ## Overview
 
-- Home page with resume-style sections for skills, work experience, education, certificates, and about
-- Blog index and article pages backed by local `.svx` content files
+- Home page with resume-style sections for skills, work experience, education, certificates, and
+  about
+- Blog index and article pages backed by local Markdown files with component islands
 - Theme preference persisted via the `dle-theme` cookie
-- Cloudflare adapter setup with a post-build worker patch step
+- Every page is prerendered to static HTML and hydrated in the browser
 
 ## Stack
 
-- SvelteKit 2
-- Svelte 5
-- TypeScript
+- Effect 4: `effect/ui`, `effect/ui/html`, `effect/ui/kit`
+- TypeScript, type-checked with tsrs
+- oxlint (type-aware, via `tsrs-lint`) and oxfmt
 - Tailwind CSS 4
-- mdsvex
 - GSAP
+- Vite
 - Cloudflare Pages
 - pnpm
 
@@ -44,46 +46,56 @@ pnpm build
 
 ## Available Scripts
 
-- `pnpm dev` - start the Vite dev server
-- `pnpm check` - run `svelte-check`
-- `pnpm lint` - run Prettier checks and ESLint
-- `pnpm lint:fix` - fix formatting and lint issues where possible
-- `pnpm format` - format the repo with Prettier
-- `pnpm build` - create a production build
-- `pnpm preview` - preview the Cloudflare build locally with Wrangler
+- `pnpm dev` - start the Vite dev server with server rendering
+- `pnpm check` - type-check with `tsrs --noEmit`
+- `pnpm lint` - check formatting with oxfmt and lint with type-aware oxlint
+- `pnpm lint:fix` - format and fix lint issues where possible
+- `pnpm format` - format the repo with oxfmt
+- `pnpm build` - prerender every page to `dist/`
+- `pnpm preview` - build, then serve `dist/` locally with Wrangler
 - `pnpm cf:prod` - deploy to Cloudflare Pages on the `master` branch
 - `pnpm bnd` - build, then deploy
 
 ## Content
 
-Blog posts live in `src/content/blog/*.svx`.
+Blog posts live in `src/content/blog/*.md`. The `effect/ui/html/MarkdownVite` plugin compiles them
+at build time and checks them against the vocabulary in `src/lib/content/blog-vocabulary.ts`:
 
-The blog loader in `src/lib/content/blog.ts`:
+- frontmatter: `title`, `description`, and optional `publishedAt`, `updatedAt`, `author`
+- block islands: `:::Callout{variant="tip" title="…"}`, `:::Terminal{title="…"}`,
+  `:::Window{title="…"}`, and `::::Tabs{tabs="a:Label A|b:Label B"}` around one
+  `:::TabPanel{value="a"}` per tab
 
-- collects frontmatter metadata with `import.meta.glob`
-- sorts posts by publish date
-- resolves a post by slug for `/blog/[slug]`
+Raw HTML is not allowed in posts. `src/lib/content/blog.ts` loads the posts, sorts them by publish
+date and resolves a post by slug.
 
 ## Project Structure
 
 ```text
+index.html               HTML template (theme script, <!--app-html--> marker)
+build/sitemap.ts         Vite plugin that writes sitemap.xml
+build/inline-css.ts      Vite plugin that inlines the stylesheet into the HTML
 src/
-  content/blog/          Blog posts in mdsvex
-  lib/components/        Reusable site components
-  lib/content/blog.ts    Blog content loader
-  routes/                SvelteKit routes
-scripts/
-  patch-cloudflare-worker.mjs
+  App.ts                 Root component: shell, routing, hosted providers
+  routes.ts              Typed routes
+  entry.client.ts        Hydrates the prerendered page
+  entry.server.ts        Server rendering and the list of prerendered paths
+  pages/                 One component per route
+  content/blog/          Blog posts in Markdown
+  lib/components/        Components and view functions
+  lib/animation/         GSAP timelines and the Mounts that run them
+  lib/state/             Hosted provider for the theme
+  styles/app.css         Tailwind entry and theme tokens
+public/                  Static files, including Cloudflare `_headers`
 ```
 
 ## Deployment
 
-The app uses `@sveltejs/adapter-cloudflare` in `svelte.config.js`.
-After the adapter runs, `scripts/patch-cloudflare-worker.mjs` is executed to patch the generated worker output before deployment.
-GitHub Actions deploy Pages builds through Wrangler via `cloudflare/wrangler-action`.
+`pnpm build` uses the `effect/ui/html/HtmlServerVite` plugin to build the client, render every path
+in `prerender` (see `src/entry.server.ts`), and write `dist/`. Cloudflare Pages serves `dist/` as
+static files, with cache headers from `public/_headers` and `404.html` for unknown paths. GitHub
+Actions deploy through Wrangler via `cloudflare/wrangler-action`.
 
 ## Notes
 
-- The project forces Svelte runes mode for app code.
-- mdsvex is enabled for `.svx` content.
 - Pre-commit hooks are managed with [Lefthook](https://lefthook.dev/) (`lefthook.yml`).

@@ -1,7 +1,8 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import type { Attachment } from 'svelte/attachments';
+import { Effect } from 'effect';
+import { Mount } from 'effect/ui';
 
-import { getGsap } from '$lib/animation/gsap';
+import { type Gsap, loadScrollTrigger } from '$lib/animation/gsap.ts';
+import type { ScrollTrigger as ScrollTriggerPlugin } from 'gsap/ScrollTrigger';
 
 /** Viewport line (from the top) the progress tip tracks while scrolling. */
 const TRACKING_LINE = 'top 62%';
@@ -11,26 +12,39 @@ const REFRESH_DEBOUNCE_MS = 160;
 /**
  * Fills the timeline spine as the reader scrolls and lights up each entry
  * marker once the fill reaches it. Expects a `.resume-timeline-progress`
- * element (with `__bar` and `__tip` children) inside the attached node.
+ * element (with `__bar` and `__tip` children) inside the element. Its GSAP
+ * context and observers are released when the element is removed.
  */
-export const scrollTimeline: Attachment<HTMLElement> = (node) => {
+export const AnimateScrollTimeline = Mount.make('AnimateScrollTimeline', {}, (node: HTMLElement) =>
+  Effect.gen(function* () {
+    const { gsap, ScrollTrigger } = yield* Effect.promise(loadScrollTrigger);
+    yield* Effect.acquireRelease(
+      Effect.sync(() => setUpScrollTimeline(node, gsap, ScrollTrigger)),
+      (cleanup) => Effect.sync(cleanup)
+    );
+    return yield* Effect.never;
+  })
+);
+
+function setUpScrollTimeline(
+  node: HTMLElement,
+  gsap: Gsap,
+  ScrollTrigger: typeof ScrollTriggerPlugin
+): () => void {
   const progress = node.querySelector<HTMLElement>('.resume-timeline-progress');
   const bar = progress?.querySelector<HTMLElement>('.resume-timeline-progress__bar');
   const tip = progress?.querySelector<HTMLElement>('.resume-timeline-progress__tip');
   const items = Array.from(node.querySelectorAll<HTMLElement>('.resume-timeline-item'));
 
   if (!progress || !bar || !tip) {
-    return;
+    return () => {};
   }
-
-  const { gsap } = getGsap();
-  gsap.registerPlugin(ScrollTrigger);
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     gsap.set(bar, { scaleY: 1 });
     gsap.set(tip, { autoAlpha: 0 });
     items.forEach((item) => item.classList.add(REACHED_CLASS));
-    return;
+    return () => items.forEach((item) => item.classList.remove(REACHED_CLASS));
   }
 
   const context = gsap.context(() => {
@@ -75,4 +89,4 @@ export const scrollTimeline: Attachment<HTMLElement> = (node) => {
     context.revert();
     items.forEach((item) => item.classList.remove(REACHED_CLASS));
   };
-};
+}

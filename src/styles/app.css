@@ -1,0 +1,388 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/geist';
+@import 'prismjs/themes/prism-tomorrow.css';
+@import './shell.css';
+@import './home.css';
+
+/* Dark mode follows the OS unless the visitor pinned a theme. A pinned theme
+   is in <meta name="color-scheme"> and mirrored as a .light or .dark class on
+   <html> (index.html, applyTheme), which keeps these selectors cheap. Without
+   JS there is no class and the OS preference applies. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.457 0.24 277.023);
+  --primary-foreground: oklch(0.962 0.018 272.314);
+  --nav-inactive: oklch(0.93 0.03 284);
+  --nav-inactive-foreground: oklch(0.34 0.06 281);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.879 0.169 91.605);
+  --chart-2: oklch(0.769 0.188 70.08);
+  --chart-3: oklch(0.666 0.179 58.318);
+  --chart-4: oklch(0.555 0.163 48.998);
+  --chart-5: oklch(0.473 0.137 46.201);
+  --radius: 0.45rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.511 0.262 276.966);
+  --sidebar-primary-foreground: oklch(0.962 0.018 272.314);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+:root {
+  @variant dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.398 0.195 277.366);
+    --primary-foreground: oklch(0.962 0.018 272.314);
+    --nav-inactive: oklch(0.31 0.04 283);
+    --nav-inactive-foreground: oklch(0.93 0.02 286);
+    --secondary: oklch(0.274 0.006 286.033);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.879 0.169 91.605);
+    --chart-2: oklch(0.769 0.188 70.08);
+    --chart-3: oklch(0.666 0.179 58.318);
+    --chart-4: oklch(0.555 0.163 48.998);
+    --chart-5: oklch(0.473 0.137 46.201);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.585 0.233 277.117);
+    --sidebar-primary-foreground: oklch(0.962 0.018 272.314);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+}
+
+@theme inline {
+  --font-sans: 'Public Sans Variable', sans-serif;
+  --font-heading: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-nav-inactive-foreground: var(--nav-inactive-foreground);
+  --color-nav-inactive: var(--nav-inactive);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  :root {
+    color-scheme: light dark;
+
+    &.dark {
+      color-scheme: dark;
+    }
+    &.light {
+      color-scheme: light;
+    }
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  [id] {
+    scroll-margin-top: 7.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer components {
+  .resume-timeline {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .resume-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1rem;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-primary) 40%, transparent),
+      color-mix(in oklab, var(--color-foreground) 12%, transparent) 52%,
+      transparent
+    );
+  }
+
+  .resume-timeline-item {
+    position: relative;
+    padding-left: 3.5rem;
+  }
+
+  .resume-timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 1rem;
+    width: 1.65rem;
+    height: 1px;
+    background: color-mix(in oklab, var(--color-foreground) 14%, transparent);
+  }
+
+  .resume-timeline-marker {
+    position: absolute;
+    top: 1.25rem;
+    left: 0.25rem;
+    z-index: 1;
+    display: flex;
+    height: 1.5rem;
+    width: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-primary) 28%, transparent);
+    background: color-mix(in oklab, var(--color-background) 88%, var(--color-primary) 12%);
+    box-shadow: 0 0 0 0.45rem color-mix(in oklab, var(--color-background) 72%, transparent);
+    transition:
+      background-color 0.5s ease,
+      border-color 0.5s ease,
+      color 0.5s ease,
+      box-shadow 0.5s ease,
+      scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Scroll-linked spine fill, driven by the `scrollTimeline` attachment. */
+  .resume-timeline-progress {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1rem;
+    width: 1px;
+  }
+
+  .resume-timeline-progress__bar {
+    position: absolute;
+    inset: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-primary) 20%, transparent),
+      var(--color-primary)
+    );
+    box-shadow: 0 0 12px color-mix(in oklab, var(--color-primary) 55%, transparent);
+  }
+
+  .resume-timeline-progress__tip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 0.6rem;
+    width: 0.6rem;
+    visibility: hidden;
+    opacity: 0;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent),
+      0 0 22px 4px color-mix(in oklab, var(--color-primary) 55%, transparent);
+    transform: translate(-50%, -50%);
+  }
+
+  .resume-timeline-item.is-reached .resume-timeline-marker {
+    color: var(--color-primary-foreground);
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    box-shadow:
+      0 0 0 0.45rem color-mix(in oklab, var(--color-background) 72%, transparent),
+      0 0 24px 2px color-mix(in oklab, var(--color-primary) 45%, transparent);
+    scale: 1.12;
+  }
+
+  .resume-timeline-card {
+    transition:
+      border-color 0.4s ease,
+      box-shadow 0.4s ease,
+      translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .resume-timeline-item.is-collapsed .resume-timeline-card:hover {
+    translate: 0 -2px;
+    border-color: color-mix(in oklab, var(--color-primary) 24%, transparent);
+  }
+
+  .resume-timeline-card {
+    width: 100%;
+    max-width: 34rem;
+    border-radius: 1.75rem;
+    border: 1px solid color-mix(in oklab, var(--color-foreground) 8%, transparent);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--color-background) 90%, white 10%),
+        color-mix(in oklab, var(--color-background) 97%, transparent)
+      ),
+      radial-gradient(
+        circle at top left,
+        color-mix(in oklab, var(--color-primary) 10%, transparent),
+        transparent 42%
+      );
+    box-shadow: 0 24px 60px -42px rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(18px);
+  }
+
+  .resume-timeline-card {
+    @variant dark {
+      background:
+        linear-gradient(
+          180deg,
+          color-mix(in oklab, var(--color-background) 88%, white 6%),
+          color-mix(in oklab, var(--color-background) 96%, transparent)
+        ),
+        radial-gradient(
+          circle at top left,
+          color-mix(in oklab, var(--color-primary) 16%, transparent),
+          transparent 42%
+        );
+      box-shadow: 0 26px 70px -46px rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .resume-timeline {
+      gap: 2rem;
+    }
+
+    .resume-timeline::before,
+    .resume-timeline-progress {
+      left: 50%;
+      transform: translateX(-0.5px);
+    }
+
+    .resume-timeline-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 4.5rem;
+      padding-left: 0;
+    }
+
+    .resume-timeline-item::before {
+      top: 2.2rem;
+      width: 3.5rem;
+    }
+
+    .resume-timeline-item--left::before {
+      left: calc(50% - 3.5rem);
+    }
+
+    .resume-timeline-item--right::before {
+      left: 50%;
+    }
+
+    .resume-timeline-item--left .resume-timeline-card {
+      grid-column: 1;
+      justify-self: end;
+    }
+
+    .resume-timeline-item--right .resume-timeline-card {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .resume-timeline-marker {
+      top: 1.45rem;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
